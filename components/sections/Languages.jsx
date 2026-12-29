@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Globe, Clock3, Sparkles } from 'lucide-react';
+import { Clock3, Sparkles } from 'lucide-react';
 
 const languages = [
   { name: 'Urdu', native: 'اردو', flag: '🇵🇰', status: 'available' },
@@ -14,7 +14,7 @@ const languages = [
   { name: 'Turkish', native: 'Türkçe', flag: '🇹🇷', status: 'soon' },
   { name: 'Korean', native: '한국어', flag: '🇰🇷', status: 'soon' },
   { name: 'German', native: 'Deutsch', flag: '🇩🇪', status: 'soon' },
-  { name: 'Punjabi', native: 'ਪੰਜਾਬੀ', flag: '🇵🇰', status: 'planned' },
+  { name: 'Punjabi', native: 'پنجابی', flag: '🇵🇰', status: 'planned' },
   { name: 'Persian', native: 'فارسی', flag: '🇮🇷', status: 'planned' },
 ];
 

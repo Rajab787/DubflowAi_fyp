@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useCallback, useSyncExternalStore } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 import Hero from '@/components/sections/Hero';
@@ -14,29 +15,35 @@ import FinalCTA from '@/components/sections/FinalCTA';
 import LoginModal from '@/components/auth/LoginModal';
 import SignupModal from '@/components/auth/SignupModal';
 
+const subscribeTheme = (callback) => {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+  return () => observer.disconnect();
+};
+
+const getThemeSnapshot = () => document.documentElement.classList.contains('dark');
+const getServerThemeSnapshot = () => undefined;
+
 export default function Home() {
-  const [isDark, setIsDark] = useState(true);
-  const [showLogin, setShowLogin] = useState(false);
-  const [showSignup, setShowSignup] = useState(false);
+  const isDark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
+  const [activeModal, setActiveModal] = useState(null);
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains('dark'));
-  }, []);
-
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     const newDark = !document.documentElement.classList.contains('dark');
     document.documentElement.classList.toggle('dark', newDark);
-    setIsDark(newDark);
     try {
       localStorage.setItem('dubflow-theme', newDark ? 'dark' : 'light');
-    } catch (error) {
-      console.warn('Unable to persist the selected theme.', error);
+    } catch {
+      // Ignore storage errors (e.g., restricted browsing contexts).
     }
-  };
+  }, []);
 
-  const openLogin = () => { setShowLogin(true); setShowSignup(false); };
-  const openSignup = () => { setShowSignup(true); setShowLogin(false); };
-  const closeModals = () => { setShowLogin(false); setShowSignup(false); };
+  const openLogin = useCallback(() => setActiveModal('login'), []);
+  const openSignup = useCallback(() => setActiveModal('signup'), []);
+  const closeModals = useCallback(() => setActiveModal(null), []);
 
   return (
     <div className="min-h-screen theme-bg-main theme-text-primary transition-colors duration-200">
@@ -56,20 +63,24 @@ export default function Home() {
         <FAQ />
         <FinalCTA onOpenSignup={openSignup} />
       </main>
-      <Footer onOpenSignup={openSignup} />
+      <Footer />
 
-      {showLogin && (
-        <LoginModal
-          onClose={closeModals}
-          onSwitchToSignup={openSignup}
-        />
-      )}
-      {showSignup && (
-        <SignupModal
-          onClose={closeModals}
-          onSwitchToLogin={openLogin}
-        />
-      )}
+      <AnimatePresence>
+        {activeModal === 'login' && (
+          <LoginModal
+            key="login-modal"
+            onClose={closeModals}
+            onSwitchToSignup={openSignup}
+          />
+        )}
+        {activeModal === 'signup' && (
+          <SignupModal
+            key="signup-modal"
+            onClose={closeModals}
+            onSwitchToLogin={openLogin}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

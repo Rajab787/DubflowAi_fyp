@@ -35,12 +35,12 @@ export default function Header({ isDark, onToggleTheme, onOpenLogin, onOpenSignu
       const sections = navLinks
         .map((link) => document.getElementById(link.href.slice(1)))
         .filter(Boolean);
-      const activeSection = sections.find((section) => {
+      const currentSection = sections.find((section) => {
         const rect = section.getBoundingClientRect();
         return rect.top <= 120 && rect.bottom > 120;
       }) || [...sections].reverse().find((section) => section.getBoundingClientRect().top <= 120);
 
-      if (activeSection) setActiveSection(activeSection.id);
+      if (currentSection) setActiveSection(currentSection.id);
     };
 
     const handleHashNavigation = () => {
@@ -136,8 +136,26 @@ export default function Header({ isDark, onToggleTheme, onOpenLogin, onOpenSignu
               </nav>
 
               <div className="mt-6 space-y-2">
-                <button onClick={onOpenLogin} className="w-full rounded-full border theme-border px-4 py-2.5 text-sm font-medium theme-text-primary  ">Sign In</button>
-                <button onClick={onOpenSignup} className="w-full rounded-full theme-button px-4 py-2.5 text-sm font-semibold text-white">Get Started</button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileOpen(false);
+                    onOpenLogin();
+                  }}
+                  className="w-full rounded-full border theme-border px-4 py-2.5 text-sm font-medium theme-text-primary  "
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileOpen(false);
+                    onOpenSignup();
+                  }}
+                  className="w-full rounded-full theme-button px-4 py-2.5 text-sm font-semibold"
+                >
+                  Get Started
+                </button>
               </div>
             </motion.div>
           </>

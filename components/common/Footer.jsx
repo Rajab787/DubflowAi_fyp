@@ -14,19 +14,19 @@ const quickLinks = [
 const supportLinks = [
   { label: 'Contact', href: '#contact' },
   { label: 'Help center', href: '#faq' },
-  { label: 'Privacy policy', href: '#home' },
-  { label: 'Terms of service', href: '#home' },
+  { label: 'Privacy policy', href: null, comingSoon: true },
+  { label: 'Terms of service', href: null, comingSoon: true },
 ];
 
 const socials = [
-  { label: 'Web', icon: Globe, href: 'https://dubflow.ai' },
-  { label: 'Community', icon: MessageSquareText, href: 'https://example.com/community' },
-  { label: 'Updates', icon: Sparkles, href: 'https://example.com/updates' },
+  { label: 'Website (coming soon)', icon: Globe },
+  { label: 'Community (coming soon)', icon: MessageSquareText },
+  { label: 'Updates (coming soon)', icon: Sparkles },
 ];
 
 export default function Footer() {
   const handleScroll = (href) => {
-    if (!href.startsWith('#')) return;
+    if (!href || !href.startsWith('#')) return;
     const id = href.replace('#', '');
     const node = document.getElementById(id);
     if (node) {
@@ -55,7 +55,12 @@ export default function Footer() {
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] theme-text-muted ">Quick links</h3>
             <ul className="mt-4 space-y-3 text-sm theme-text-secondary ">
               {quickLinks.map((link) => (
-                <li key={link.label}><button onClick={() => handleScroll(link.href)} className="inline-flex items-center gap-1 transition-colors duration-200 theme-accent-hover">{link.label}<ExternalLink size={12} /></button></li>
+                <li key={link.label}>
+                  <button type="button" onClick={() => handleScroll(link.href)} className="inline-flex items-center gap-1 transition-colors duration-200 theme-accent-hover">
+                    {link.label}
+                    <ExternalLink size={12} />
+                  </button>
+                </li>
               ))}
             </ul>
           </div>
@@ -64,14 +69,39 @@ export default function Footer() {
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] theme-text-muted ">Support</h3>
             <ul className="mt-4 space-y-3 text-sm theme-text-secondary ">
               {supportLinks.map((link) => (
-                <li key={link.label}><button onClick={() => handleScroll(link.href)} className="inline-flex items-center gap-1 transition-colors duration-200 theme-accent-hover">{link.label}<ExternalLink size={12} /></button></li>
+                <li key={link.label}>
+                  {link.comingSoon ? (
+                    <span
+                      title="Coming soon"
+                      className="inline-flex items-center gap-1.5 theme-text-muted cursor-not-allowed"
+                    >
+                      {link.label}
+                      <span className="rounded-full border theme-border px-1.5 py-0.5 text-[9px] uppercase tracking-wider">
+                        Soon
+                      </span>
+                    </span>
+                  ) : (
+                    <button type="button" onClick={() => handleScroll(link.href)} className="inline-flex items-center gap-1 transition-colors duration-200 theme-accent-hover">
+                      {link.label}
+                      <ExternalLink size={12} />
+                    </button>
+                  )}
+                </li>
               ))}
             </ul>
             <div className="mt-6 flex items-center gap-3">
-              {socials.map(({ label, icon: Icon, href }) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full border theme-border theme-card theme-text-primary transition-all duration-200 theme-border-hover theme-accent-hover   ">
+              {socials.map(({ label, icon: Icon }) => (
+                <button
+                  key={label}
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border theme-border theme-card theme-text-muted opacity-60 cursor-not-allowed"
+                >
                   <Icon size={15} />
-                </a>
+                </button>
               ))}
             </div>
           </div>

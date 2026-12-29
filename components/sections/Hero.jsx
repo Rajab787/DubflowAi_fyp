@@ -38,7 +38,7 @@ export default function Hero({ onOpenSignup }) {
                 <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80" alt="Cinematic video scene" className="h-[540px] w-full object-cover object-center" />
               </div>
               <div className="absolute -left-4 top-12 rounded-2xl border theme-border theme-card px-4 py-3 theme-shadow-float backdrop-blur-md  ">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] theme-text-secondary "><span className="inline-flex h-2.5 w-2.5 rounded-full theme-button" /> English ? Urdu</div>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] theme-text-secondary "><span className="inline-flex h-2.5 w-2.5 rounded-full theme-button" /> English → Urdu</div>
                 <div className="mt-2 flex items-center gap-2 text-sm theme-text-primary "><Volume2 size={16} className="theme-text-accent" /> Voice sync active</div>
               </div>
               <div className="absolute -bottom-6 right-2 rounded-2xl border theme-border theme-card p-4 theme-shadow-float backdrop-blur-md  ">

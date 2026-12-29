@@ -4,29 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Scissors, MessageSquareText, UsersRound, SlidersHorizontal, Sparkles, Play, Pause, CheckCircle2 } from 'lucide-react';
 
-const segments = [
-  {
-    label: 'Opening',
-    time: '00:00 - 00:12',
-    original: "You have no idea what you're dealing with.",
-    dub: 'آپ اس کا مطلب پوری طرح سمجھ نہیں پاتے۔',
-    tone: 'Angry',
-  },
-  {
-    label: 'Climax',
-    time: '00:12 - 00:28',
-    original: "You don't understand what's at stake.",
-    dub: 'آپ اس کے نتیجے کو سمجھ نہیں رہے۔',
-    tone: 'Serious',
-  },
-  {
-    label: 'Resolution',
-    time: '00:28 - 00:46',
-    original: 'There are rules in this world. And consequences.',
-    dub: 'اس دنیا میں قوانین ہیں اور ان کے نتائج بھی۔',
-    tone: 'Calm',
-  },
-];
+import { mockShowcaseSegments } from '@/lib/demo/mockDubbingData';
 
 const highlights = [
   { icon: Scissors, title: 'Segment-based editing', description: 'Refine each line individually with cinematic precision and zero rework overhead.' },
@@ -38,7 +16,7 @@ const highlights = [
 export default function WhyDubFlow() {
   const [activeIndex, setActiveIndex] = useState(1);
   const [isPlaying, setIsPlaying] = useState(false);
-  const activeSegment = segments[activeIndex];
+  const activeSegment = mockShowcaseSegments[activeIndex];
 
   return (
     <section id="why-dubflow" className="relative py-24">
@@ -55,14 +33,14 @@ export default function WhyDubFlow() {
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl theme-accent-soft theme-text-accent  "><Scissors size={20} /></div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.14em] theme-text-muted ">Segment editor</div>
+                  <div className="text-[10px] uppercase tracking-[0.14em] theme-text-muted ">Sample segment editor</div>
                   <div className="text-lg font-semibold theme-text-primary ">Timeline revision</div>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {segments.map((segment, index) => (
-                  <button key={segment.label} onClick={() => setActiveIndex(index)} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 ${activeIndex === index ? 'theme-accent-border theme-accent-soft theme-text-accent  ' : 'theme-border theme-card theme-text-primary   '}`}>
+                {mockShowcaseSegments.map((segment, index) => (
+                  <button key={segment.label} type="button" onClick={() => setActiveIndex(index)} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 ${activeIndex === index ? 'theme-accent-border theme-accent-soft theme-text-accent  ' : 'theme-border theme-card theme-text-primary   '}`}>
                     {segment.label}
                   </button>
                 ))}
@@ -76,7 +54,7 @@ export default function WhyDubFlow() {
                 <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Creative media editing workspace" className="h-[300px] w-full object-cover opacity-80 sm:h-[360px]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#171917]/90 via-[#171917]/35 to-transparent" />
                 <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">{activeSegment.time}</div>
-                <button onClick={() => setIsPlaying((value) => !value)} className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md">
+                <button type="button" aria-label={isPlaying ? 'Pause sample preview' : 'Play sample preview'} onClick={() => setIsPlaying((value) => !value)} className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md">
                   {isPlaying ? <Pause size={22} /> : <Play size={22} className="ml-1 fill-current" />}
                 </button>
                 <div className="absolute inset-x-5 bottom-5 rounded-[1.1rem] border border-white/10 bg-black/35 p-3 text-white backdrop-blur-sm">
