@@ -3,7 +3,13 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
-export default function ModalWrapper({ onClose, children, titleId, ariaLabel = 'Dialog' }) {
+export default function ModalWrapper({
+  onClose,
+  children,
+  titleId,
+  ariaLabel = 'Dialog',
+  maxWidthClass = 'max-w-md',
+}) {
   const overlayRef = useRef(null);
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
@@ -59,7 +65,7 @@ export default function ModalWrapper({ onClose, children, titleId, ariaLabel = '
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.92, opacity: 0, y: 20 }}
         transition={{ type: 'spring', damping: 28, stiffness: 350 }}
-        className="relative w-full max-w-md cursor-auto outline-none"
+        className={`relative w-full ${maxWidthClass} cursor-auto outline-none`}
         onClick={(e) => e.stopPropagation()}
       >
         {children}

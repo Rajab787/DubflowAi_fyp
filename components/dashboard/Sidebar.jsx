@@ -92,9 +92,9 @@ export default function Sidebar({ activeId = 'projects', isOpen, onClose, onSele
               Dub. Enjoy. In Your Language.
             </p>
             <Link
-              href="/dashboard/editor/inception"
+              href="/dashboard#video-intake"
               onClick={onClose}
-              aria-label="Open Inception sample editor"
+              aria-label="Start a new Urdu dubbing project"
               className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[#f4f0e8] backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-white/20 theme-focus"
             >
               <Play size={14} className="ml-0.5 fill-current" />

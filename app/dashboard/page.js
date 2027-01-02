@@ -7,7 +7,7 @@ export const metadata = {
 
 export default async function DashboardPage({ searchParams }) {
   const params = await searchParams;
-  const initialView = typeof params?.view === 'string' ? params.view : 'projects';
+  const initialView = typeof params?.view === 'string' ? params.view : 'overview';
 
   return <DashboardOverview initialView={initialView} />;
 }
